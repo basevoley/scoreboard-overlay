@@ -3,6 +3,7 @@ import styles from './MatchupPresentation.module.css';
 import useComponentVisibility from '../../hooks/useComponentVisibility';
 import type { MatchDetails } from '../../types/matchDetails';
 import { OutlinedLogo } from '../shared/OutlinedLogo';
+import TeamLogo from '../shared/TeamLogo';
 
 interface MatchupPresentationProps {
   matchDetails: MatchDetails;
@@ -33,7 +34,7 @@ const MatchupPresentation = ({ matchDetails, enabled }: MatchupPresentationProps
         <div className={styles['teams-container']}>
           <div className={styles['team']}>
             <div className={styles['logo-container']}>
-              <img src={matchDetails.teamLogos.teamA} alt={matchDetails.teams.teamA} className={styles['team-logo']} />
+              <TeamLogo src={matchDetails.teamLogos.teamA} alt={matchDetails.teams.teamA} className={styles['team-logo']} />
             </div>
             <span className={styles['team-name']}>{matchDetails.teams.teamA}</span>
           </div>
@@ -42,7 +43,7 @@ const MatchupPresentation = ({ matchDetails, enabled }: MatchupPresentationProps
           </div>
           <div className={styles['team']}>
             <div className={styles['logo-container']}>
-              <img src={matchDetails.teamLogos.teamB} alt={matchDetails.teams.teamB} className={styles['team-logo']} />
+              <TeamLogo src={matchDetails.teamLogos.teamB} alt={matchDetails.teams.teamB} className={styles['team-logo']} />
             </div>
             <span className={styles['team-name']}>{matchDetails.teams.teamB}</span>
           </div>

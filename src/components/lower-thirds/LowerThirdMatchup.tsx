@@ -3,6 +3,7 @@ import styles from './LowerThirdMatchup.module.css';
 import useComponentVisibility from '../../hooks/useComponentVisibility';
 import { OutlinedLogo } from '../shared/OutlinedLogo';
 import type { MatchDetails } from '../../types/matchDetails';
+import TeamLogo from '../shared/TeamLogo';
 
 interface LowerThirdMatchupProps {
   matchDetails: MatchDetails;
@@ -33,7 +34,7 @@ const LowerThirdMatchup = ({ matchDetails, enabled }: LowerThirdMatchupProps) =>
         )}
         <div className={styles['lower-third-container']}>
           <div className={styles['team-logo-left']}>
-            <img src={matchDetails.teamLogos.teamA} alt={matchDetails.teams.teamA} className={styles['team-logo']} />
+            <TeamLogo src={matchDetails.teamLogos.teamA} alt={matchDetails.teams.teamA} className={styles['team-logo']} />
           </div>
           <div className={styles['text-content']}>
             <div className={styles['teams-vs']}>
@@ -53,7 +54,7 @@ const LowerThirdMatchup = ({ matchDetails, enabled }: LowerThirdMatchupProps) =>
             </div>
           </div>
           <div className={styles['team-logo-right']}>
-            <img src={matchDetails.teamLogos.teamB} alt={matchDetails.teams.teamB} className={styles['team-logo']} />
+            <TeamLogo src={matchDetails.teamLogos.teamB} alt={matchDetails.teams.teamB} className={styles['team-logo']} />
           </div>
         </div>
       </div>

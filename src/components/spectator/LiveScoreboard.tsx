@@ -5,6 +5,7 @@ import { OutlinedLogo } from '../shared/OutlinedLogo';
 import type { MatchDetails } from '../../types/matchDetails';
 import type { MatchData, MatchStats } from '../../types/matchData';
 import type { SpectatorStatus } from '../../hooks/useSpectatorSocket';
+import TeamLogo from '../shared/TeamLogo';
 
 interface Props {
   matchDetails: MatchDetails;
@@ -99,9 +100,7 @@ const LiveScoreboard = ({ matchDetails, matchData, status }: Props) => {
         {/* Team A */}
         <div className={styles.team}>
           <div className={styles.logoWrapper}>
-            {teamLogos?.teamA && (
-              <img src={teamLogos.teamA} alt={teams.teamA} className={styles.teamLogo} />
-            )}
+            <TeamLogo src={teamLogos?.teamA} alt={teams.teamA} className={styles.teamLogo} />
             <span className={styles.jerseyBadge}>
               <UniformIcon shirtColor={teamColors?.teamA ?? '#888'} size="16" />
             </span>
@@ -145,9 +144,7 @@ const LiveScoreboard = ({ matchDetails, matchData, status }: Props) => {
         {/* Team B */}
         <div className={styles.team}>
           <div className={styles.logoWrapper}>
-            {teamLogos?.teamB && (
-              <img src={teamLogos.teamB} alt={teams.teamB} className={styles.teamLogo} />
-            )}
+            <TeamLogo src={teamLogos?.teamB} alt={teams.teamB} className={styles.teamLogo} />
             <span className={styles.jerseyBadge}>
               <UniformIcon shirtColor={teamColors?.teamB ?? '#888'} size="16" />
             </span>
