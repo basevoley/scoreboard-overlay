@@ -102,6 +102,7 @@ export const initialOverlaySetup: OverlaySetup = {
     buttonColor: '#ff0000',
   },
   theme: {},
+  season: { mode: 'auto' },
 };
 
 // Merged convenience export for dev mode (no socket key).

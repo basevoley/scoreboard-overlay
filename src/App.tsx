@@ -24,7 +24,7 @@ if (!SOCKET_SERVER_URL) {
 }
 
 function App() {
-  const { matchDetails, matchData, config, matchEvent, setMatchEvent, effect, setEffect, setConfig, connectionStatus } = useSocket();
+  const { matchDetails, matchData, config, overlaySetup, setOverlaySetup, matchEvent, setMatchEvent, effect, setEffect, setConfig, connectionStatus } = useSocket();
 
   return (
     <>
@@ -32,6 +32,8 @@ function App() {
         <DevControls
           matchDetails={matchDetails}
           config={config}
+          seasonMode={overlaySetup?.season?.mode ?? 'auto'}
+          setSeasonMode={(mode) => setOverlaySetup(prev => prev && { ...prev, season: { mode } })}
           setMatchEvent={setMatchEvent}
           setEffect={setEffect}
           setConfig={setConfig}
