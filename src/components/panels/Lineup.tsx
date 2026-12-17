@@ -5,6 +5,7 @@ import UniformIcon from '../shared/UniformIcon';
 import PanelHeader from '../shared/PanelHeader';
 import type { MatchDetails } from '../../types/matchDetails';
 import type { LineupConfig } from '../../types/config';
+import TeamLogo from '../shared/TeamLogo';
 
 interface LineupProps {
   matchDetails: MatchDetails;
@@ -35,7 +36,7 @@ const Lineup = ({ matchDetails, config }: LineupProps) => {
               <tr>
                 <th className={styles['header-cell']}>
                   <div>
-                    <img src={matchDetails.teamLogos.teamA} alt={matchDetails.teams.teamA} className={styles['team-logo']} />
+                    <TeamLogo src={matchDetails.teamLogos.teamA} alt={matchDetails.teams.teamA} className={styles['team-logo']} />
                     <div className={styles['team-name']}>{matchDetails.teams.teamA}</div>
                   </div>
                 </th>
@@ -44,7 +45,7 @@ const Lineup = ({ matchDetails, config }: LineupProps) => {
                 </th>
                 <th className={styles['header-cell']}>
                   <div>
-                    <img src={matchDetails.teamLogos.teamB} alt={matchDetails.teams.teamB} className={styles['team-logo']} />
+                    <TeamLogo src={matchDetails.teamLogos.teamB} alt={matchDetails.teams.teamB} className={styles['team-logo']} />
                     <div className={styles['team-name']}>{matchDetails.teams.teamB}</div>
                   </div>
                 </th>

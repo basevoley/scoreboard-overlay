@@ -10,6 +10,7 @@ import type { MatchData } from '../../types/matchData';
 import type { ScoreboardConfig } from '../../types/config';
 import type { DroplinePanelData } from '../../hooks/useDropline';
 import { FLIPPER_SIZE, MAX_TIMEOUTS } from '../../constants';
+import TeamLogo from '../shared/TeamLogo';
 
 interface ScoreboardProps {
   matchDetails: MatchDetails;
@@ -50,7 +51,7 @@ const Scoreboard = ({ matchDetails, matchData, scoreboardConfig, enabled, panelD
             duration={15}
             width={FLIPPER_SIZE}
             height={FLIPPER_SIZE}
-            front={<img src={matchDetails.teamLogos.teamA} alt={matchDetails.teams.teamA} className={styles['team-logo']} />}
+            front={<TeamLogo src={matchDetails.teamLogos.teamA} alt={matchDetails.teams.teamA} className={styles['team-logo']} />}
             back={<UniformIcon shirtColor={matchDetails.teamColors.teamA} size={FLIPPER_SIZE} />}
           />
           <div className={styles['name-details']}>
@@ -90,7 +91,7 @@ const Scoreboard = ({ matchDetails, matchData, scoreboardConfig, enabled, panelD
             duration={15}
             width={FLIPPER_SIZE}
             height={FLIPPER_SIZE}
-            front={<img src={matchDetails.teamLogos.teamB} alt={matchDetails.teams.teamB} className={styles['team-logo']} />}
+            front={<TeamLogo src={matchDetails.teamLogos.teamB} alt={matchDetails.teams.teamB} className={styles['team-logo']} />}
             back={<UniformIcon shirtColor={matchDetails.teamColors.teamB} size={FLIPPER_SIZE} />}
           />
         </div>

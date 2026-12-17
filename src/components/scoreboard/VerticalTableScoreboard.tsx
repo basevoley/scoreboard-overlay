@@ -10,6 +10,7 @@ import type { MatchData } from '../../types/matchData';
 import type { ScoreboardConfig } from '../../types/config';
 import type { DroplinePanelData } from '../../hooks/useDropline';
 import { FLIPPER_SIZE, MAX_TIMEOUTS } from '../../constants';
+import TeamLogo from '../shared/TeamLogo';
 
 interface VerticalTableScoreboardProps {
   matchDetails: MatchDetails;
@@ -45,7 +46,7 @@ const VerticalTableScoreboard = ({ matchDetails, matchData, scoreboardConfig, en
               duration={15}
               width={FLIPPER_SIZE}
               height={FLIPPER_SIZE}
-              front={<img src={matchDetails.teamLogos[team]} alt={matchDetails.teams[team]} className={styles['team-logo']} />}
+              front={<TeamLogo src={matchDetails.teamLogos[team]} alt={matchDetails.teams[team]} className={styles['team-logo']} />}
               back={<UniformIcon shirtColor={matchDetails.teamColors[team]} size={FLIPPER_SIZE} />}
             />
             <span className={styles['team-name']}>{matchDetails.teams[team]}</span>

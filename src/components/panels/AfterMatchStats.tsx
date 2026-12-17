@@ -5,6 +5,7 @@ import PanelHeader from '../shared/PanelHeader';
 import type { MatchDetails } from '../../types/matchDetails';
 import type { MatchData } from '../../types/matchData';
 import type { AfterMatchConfig } from '../../types/config';
+import TeamLogo from '../shared/TeamLogo';
 
 const STATS: { label: string; key: string }[] = [
   { label: 'PUNTOS Directos DE SAQUE', key: 'ace' },
@@ -41,7 +42,7 @@ const AfterMatchStats = ({ matchDetails, matchData, afterMatchConfig }: AfterMat
                 <th className={winner === 'teamA' ? styles['winner'] : ''}>
                   <div className={styles['header-cell']}>
                     <div className={styles['logo-container']}>
-                      <img src={matchDetails.teamLogos.teamA} alt={matchDetails.teams.teamA} className={styles['team-logo']} />
+                      <TeamLogo src={matchDetails.teamLogos.teamA} alt={matchDetails.teams.teamA} className={styles['team-logo']} />
                     </div>
                     <div className={styles['team-name']}>{matchDetails.teams.teamA}</div>
                   </div>
@@ -70,7 +71,7 @@ const AfterMatchStats = ({ matchDetails, matchData, afterMatchConfig }: AfterMat
                 <th className={winner === 'teamB' ? styles['winner'] : ''}>
                   <div className={styles['header-cell']}>
                     <div className={styles['logo-container']}>
-                      <img src={matchDetails.teamLogos.teamB} alt={matchDetails.teams.teamB} className={styles['team-logo']} />
+                      <TeamLogo src={matchDetails.teamLogos.teamB} alt={matchDetails.teams.teamB} className={styles['team-logo']} />
                     </div>
                     <div className={styles['team-name']}>{matchDetails.teams.teamB}</div>
                   </div>

@@ -3,6 +3,7 @@ import styles from './TeamComparisonTable.module.css';
 import useComponentVisibility from '../../hooks/useComponentVisibility';
 import PanelHeader from '../shared/PanelHeader';
 import type { MatchDetails } from '../../types/matchDetails';
+import TeamLogo from '../shared/TeamLogo';
 
 const STATS: { label: string; key: keyof import('../../types/matchDetails').SeasonStats }[] = [
   { label: 'Posición', key: 'ranking' },
@@ -39,7 +40,7 @@ const TeamComparisonTable = ({ matchDetails, enabled }: TeamComparisonTableProps
           <tr>
             <th className={styles['header-cell']}>
               <div>
-                <img src={matchDetails.teamLogos.teamA} alt={matchDetails.teams.teamA} className={styles['team-logo']} />
+                <TeamLogo src={matchDetails.teamLogos.teamA} alt={matchDetails.teams.teamA} className={styles['team-logo']} />
                 <div className={styles['team-name']}>{matchDetails.teams.teamA}</div>
               </div>
             </th>
@@ -48,7 +49,7 @@ const TeamComparisonTable = ({ matchDetails, enabled }: TeamComparisonTableProps
             </th>
             <th className={styles['header-cell']}>
               <div>
-                <img src={matchDetails.teamLogos.teamB} alt={matchDetails.teams.teamB} className={styles['team-logo']} />
+                <TeamLogo src={matchDetails.teamLogos.teamB} alt={matchDetails.teams.teamB} className={styles['team-logo']} />
                 <div className={styles['team-name']}>{matchDetails.teams.teamB}</div>
               </div>
             </th>
