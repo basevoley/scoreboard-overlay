@@ -41,7 +41,9 @@ const TeamComparisonTable = ({ matchDetails, enabled }: TeamComparisonTableProps
             <tr>
               <th className={styles['header-cell']}>
                 <div>
-                  <TeamLogo src={matchDetails.teamLogos.teamA} alt={matchDetails.teams.teamA} className={styles['team-logo']} />
+                  <div data-ov="logo-slot-lg">
+                    <TeamLogo src={matchDetails.teamLogos.teamA} alt={matchDetails.teams.teamA} className={styles['team-logo']} />
+                  </div>
                   <div className={styles['team-name']}>{matchDetails.teams.teamA}</div>
                 </div>
               </th>
@@ -50,7 +52,9 @@ const TeamComparisonTable = ({ matchDetails, enabled }: TeamComparisonTableProps
               </th>
               <th className={styles['header-cell']}>
                 <div>
-                  <TeamLogo src={matchDetails.teamLogos.teamB} alt={matchDetails.teams.teamB} className={styles['team-logo']} />
+                  <div data-ov="logo-slot-lg">
+                    <TeamLogo src={matchDetails.teamLogos.teamB} alt={matchDetails.teams.teamB} className={styles['team-logo']} />
+                  </div>
                   <div className={styles['team-name']}>{matchDetails.teams.teamB}</div>
                 </div>
               </th>

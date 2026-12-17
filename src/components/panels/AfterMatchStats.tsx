@@ -41,8 +41,10 @@ const AfterMatchStats = ({ matchDetails, matchData, afterMatchConfig }: AfterMat
               <tr>
                 <th className={winner === 'teamA' ? styles['winner'] : ''}>
                   <div className={styles['header-cell']}>
-                    <div className={styles['logo-container']}>
-                      <TeamLogo src={matchDetails.teamLogos.teamA} alt={matchDetails.teams.teamA} className={styles['team-logo']} />
+                    <div data-ov="logo-slot-lg">
+                      <div className={styles['logo-container']}>
+                        <TeamLogo src={matchDetails.teamLogos.teamA} alt={matchDetails.teams.teamA} className={styles['team-logo']} />
+                      </div>
                     </div>
                     <div className={styles['team-name']}>{matchDetails.teams.teamA}</div>
                   </div>
@@ -70,8 +72,10 @@ const AfterMatchStats = ({ matchDetails, matchData, afterMatchConfig }: AfterMat
                 </th>
                 <th className={winner === 'teamB' ? styles['winner'] : ''}>
                   <div className={styles['header-cell']}>
-                    <div className={styles['logo-container']}>
-                      <TeamLogo src={matchDetails.teamLogos.teamB} alt={matchDetails.teams.teamB} className={styles['team-logo']} />
+                    <div data-ov="logo-slot-lg">
+                      <div className={styles['logo-container']}>
+                        <TeamLogo src={matchDetails.teamLogos.teamB} alt={matchDetails.teams.teamB} className={styles['team-logo']} />
+                      </div>
                     </div>
                     <div className={styles['team-name']}>{matchDetails.teams.teamB}</div>
                   </div>
