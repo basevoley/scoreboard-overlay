@@ -46,15 +46,32 @@
   margin-top: 60px;
 }
 
-.logoWrapper {
+/* Shared box: the seasonal hat layer must sit exactly on the logo, so both use this one rule. */
+.logoWrapper,
+.hatLayer {
   position: absolute;
   top: -195px;
   transform: translateX(-50%);
   width: 200px;
   height: 200px;
+  border: 6px solid transparent;
+}
+
+/* Transparent, unclipped copy of the logo's box that carries the seasonal hat (see christmas.css).
+   Same 212px outer box as the logo (200px + its 6px border) so both scale around the same centre;
+   with no border of its own, the hat's offsets are measured from that outer edge. */
+.hatLayer {
+  z-index: 11;
+  pointer-events: none;
+  border: 0;
+  width: 212px;
+  height: 212px;
+}
+
+.logoWrapper {
   background-color: white;
   border-radius: 50%;
-  border: 6px solid var(--ov-primary);
+  border-color: var(--ov-primary);
   display: flex;
   align-items: center;
   justify-content: center;

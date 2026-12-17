@@ -46,4 +46,40 @@ describe('SubscribeAnimation', () => {
     act(() => { vi.advanceTimersByTime(500); });
     expect(container).toBeEmptyDOMElement();
   });
+
+  describe('Christmas hat layer', () => {
+    const hatLayer = (root: HTMLElement) => root.querySelector('[data-ov="logo-slot-layer"]');
+    const logoBox = () => screen.getByAltText('Channel Logo').parentElement as HTMLElement;
+
+    afterEach(() => { delete document.documentElement.dataset.season; });
+
+    it('is not rendered outside the season', () => {
+      const { container } = render(<SubscribeAnimation config={makeConfig()} />);
+      expect(hatLayer(container)).toBeNull();
+    });
+
+    it('is rendered in the season, hidden from assistive tech', () => {
+      document.documentElement.dataset.season = 'christmas';
+      const { container } = render(<SubscribeAnimation config={makeConfig()} />);
+      expect(hatLayer(container)).not.toBeNull();
+      expect(hatLayer(container)).toHaveAttribute('aria-hidden', 'true');
+    });
+
+    it('does not change the logo or the rest of the panel', () => {
+      document.documentElement.dataset.season = 'christmas';
+      render(<SubscribeAnimation config={makeConfig()} />);
+      expect(screen.getByAltText('Channel Logo')).toBeInTheDocument();
+      expect(screen.getByText('Subscribe')).toBeInTheDocument();
+    });
+
+    it('pulses in step with the logo, so the hat grows and shrinks with it', () => {
+      document.documentElement.dataset.season = 'christmas';
+      const { container } = render(<SubscribeAnimation config={makeConfig()} />);
+
+      for (const elapsed of [0, 400, 900, 1250, 2000]) {
+        act(() => { vi.advanceTimersByTime(elapsed === 0 ? 0 : 350); });
+        expect((hatLayer(container) as HTMLElement).style.transform).toBe(logoBox().style.transform);
+      }
+    });
+  });
 });

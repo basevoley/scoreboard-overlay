@@ -4,6 +4,13 @@ import styles from './SubscribeAnimation.module.css';
 import confetti from 'canvas-confetti';
 import useComponentVisibility from '../../hooks/useComponentVisibility';
 import type { SubscribeConfig } from '../../types/config';
+import { useIsChristmas } from '../../seasonal/christmas/useIsChristmas';
+
+// The logo's pulse. The seasonal hat layer uses the very same values, so the two grow and shrink together.
+const LOGO_PULSE = {
+  animate: { scale: [1, 1.08, 1] },
+  transition: { duration: 2.5, repeat: Infinity, ease: 'easeInOut' as const },
+};
 
 interface SubscribeAnimationProps {
   config: SubscribeConfig;
@@ -17,6 +24,7 @@ interface SubscribeContentProps extends SubscribeAnimationProps {
 const SubscribeContent = ({ config, animationClass }: SubscribeContentProps) => {
   const { enabled, position } = config;
   const containerRef = useRef<HTMLDivElement>(null);
+  const christmas = useIsChristmas();
   const cycleTime = 3;
   const animTime = 0.5;
   const positionClass = position ? styles[position] : '';
@@ -49,13 +57,14 @@ const SubscribeContent = ({ config, animationClass }: SubscribeContentProps) => 
   return (
     <div ref={containerRef} className={`${styles['overlay-wrapper']} ${positionClass} ${animationClass === 'fade-in' ? styles.visible : styles.hidden}`}>
       <div className={styles.overlayContainer} data-ov="card-gradient">
-        <motion.div
-          className={styles.logoWrapper}
-          animate={{ scale: [1, 1.08, 1] }}
-          transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
-        >
+        <motion.div className={styles.logoWrapper} {...LOGO_PULSE}>
           <img src={config.logoUrl} alt="Channel Logo" className={styles.logoImage} />
         </motion.div>
+
+        {christmas && (
+          // Same box and same pulse as the logo, so the hat grows and shrinks with it.
+          <motion.div className={styles.hatLayer} data-ov="logo-slot-layer" aria-hidden="true" {...LOGO_PULSE} />
+        )}
 
         <motion.div
           className={styles.icon}
