@@ -80,7 +80,7 @@ const LiveScoreboard = ({ matchDetails, matchData, status }: Props) => {
       )}
 
       {/* Header */}
-      <div className={styles.header}>
+      <div className={styles.header} data-ov="live-header">
         <div className={styles.liveBadge}>
           {isLive && <span className={styles.liveDot} />}
           {isLive ? 'En directo' : isEnded ? 'Finalizado' : 'Previo'}

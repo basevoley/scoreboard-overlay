@@ -44,7 +44,7 @@ const Scoreboard = ({ matchDetails, matchData, scoreboardConfig, enabled, panelD
         {matchDetails.competitionLogo && (
           <OutlinedLogo key={matchDetails.competitionLogo} src={matchDetails.competitionLogo} alt="Competition Logo" className={styles['competition-logo']} />
         )}
-        <div className={styles['scoreboard-container']}>
+        <div className={styles['scoreboard-container']} data-ov="scoreboard">
         {/* Team A */}
         <div className={styles['team-info']}>
           <ContentFlipper

@@ -35,36 +35,38 @@ const TeamComparisonTable = ({ matchDetails, enabled }: TeamComparisonTableProps
         title={matchDetails.matchHeader}
         subtitle={matchDetails.extendedInfo}
       />
-      <table className={styles['comparison-table']}>
-        <thead>
-          <tr>
-            <th className={styles['header-cell']}>
-              <div>
-                <TeamLogo src={matchDetails.teamLogos.teamA} alt={matchDetails.teams.teamA} className={styles['team-logo']} />
-                <div className={styles['team-name']}>{matchDetails.teams.teamA}</div>
-              </div>
-            </th>
-            <th className={styles['empty-cell']}>
-              <span className={styles['vs']}>vs</span>
-            </th>
-            <th className={styles['header-cell']}>
-              <div>
-                <TeamLogo src={matchDetails.teamLogos.teamB} alt={matchDetails.teams.teamB} className={styles['team-logo']} />
-                <div className={styles['team-name']}>{matchDetails.teams.teamB}</div>
-              </div>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {STATS.map((stat, index) => (
-            <tr key={index}>
-              <td className={styles['stat-value']}>{matchDetails.stats.teamA[stat.key]}</td>
-              <td className={styles['stat-label']}>{stat.label}</td>
-              <td className={styles['stat-value']}>{matchDetails.stats.teamB[stat.key]}</td>
+      <div data-ov="table-frame">
+        <table className={styles['comparison-table']}>
+          <thead>
+            <tr>
+              <th className={styles['header-cell']}>
+                <div>
+                  <TeamLogo src={matchDetails.teamLogos.teamA} alt={matchDetails.teams.teamA} className={styles['team-logo']} />
+                  <div className={styles['team-name']}>{matchDetails.teams.teamA}</div>
+                </div>
+              </th>
+              <th className={styles['empty-cell']}>
+                <span className={styles['vs']}>vs</span>
+              </th>
+              <th className={styles['header-cell']}>
+                <div>
+                  <TeamLogo src={matchDetails.teamLogos.teamB} alt={matchDetails.teams.teamB} className={styles['team-logo']} />
+                  <div className={styles['team-name']}>{matchDetails.teams.teamB}</div>
+                </div>
+              </th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {STATS.map((stat, index) => (
+              <tr key={index}>
+                <td className={styles['stat-value']}>{matchDetails.stats.teamA[stat.key]}</td>
+                <td className={styles['stat-label']}>{stat.label}</td>
+                <td className={styles['stat-value']}>{matchDetails.stats.teamB[stat.key]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 };

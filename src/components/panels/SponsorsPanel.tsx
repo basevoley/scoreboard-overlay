@@ -28,7 +28,7 @@ const SponsorsContent = ({ sponsorsConfig, animationClass }: SponsorsContentProp
   }, [enabled, imageUrls.length, displayTime]);
 
   return (
-    <div className={`${styles.panel} ${styles[animationClass]}`}>
+    <div className={`${styles.panel} ${styles[animationClass]}`} data-ov="card-glass">
       <h2 className={styles.title}>Nuestros patrocinadores:</h2>
       <div className={styles.imageContainer}>
         {imageUrls.map((url, index) => (

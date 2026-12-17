@@ -48,7 +48,7 @@ const SubscribeContent = ({ config, animationClass }: SubscribeContentProps) => 
 
   return (
     <div ref={containerRef} className={`${styles['overlay-wrapper']} ${positionClass} ${animationClass === 'fade-in' ? styles.visible : styles.hidden}`}>
-      <div className={styles.overlayContainer}>
+      <div className={styles.overlayContainer} data-ov="card-gradient">
         <motion.div
           className={styles.logoWrapper}
           animate={{ scale: [1, 1.08, 1] }}

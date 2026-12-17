@@ -15,7 +15,7 @@ const DroplinePanel = ({ icon, textLine1, textLine2, isTopPosition, isAnimatedIn
   const panelPositionClass = isTopPosition ? styles['on-top'] : styles['on-bottom'];
 
   return (
-    <div className={`${styles['dropline-panel']} ${panelPositionClass} ${isAnimatedIn ? styles['is-animated-in'] : ''}`}>
+    <div data-ov="dropline" className={`${styles['dropline-panel']} ${panelPositionClass} ${isAnimatedIn ? styles['is-animated-in'] : ''}`}>
       {icon && <img src={icon} alt="Info Icon" className={styles['dropline-icon']} />}
       <div className={styles['text-container']}>
         {textLine1 && <span className={styles['text-line-1']}>{textLine1}</span>}

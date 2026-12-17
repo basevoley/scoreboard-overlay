@@ -18,7 +18,7 @@ const MatchupPresentation = ({ matchDetails, enabled }: MatchupPresentationProps
 
   return (
     <div className={`${styles['matchup-wrapper']} ${styles[animationClass]}`}>
-      <div className={styles['matchup-card']}>
+      <div className={styles['matchup-card']} data-ov="card">
         <div className={styles['header-row']}>
           {competitionLogo && (
             <OutlinedLogo key={competitionLogo} src={competitionLogo} alt="Competition Logo" className={styles['competition-logo']} />

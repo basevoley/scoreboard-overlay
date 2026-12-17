@@ -35,7 +35,7 @@ const AfterMatchStats = ({ matchDetails, matchData, afterMatchConfig }: AfterMat
     <div className={`${styles['after-match-wrapper']} ${styles[animationClass]}`}>
       <div className={styles['after-match-inner']}>
         <PanelHeader competitionLogo={competitionLogo} title={matchHeader} subtitle={extendedInfo} />
-        <div className={styles['table-wrapper']}>
+        <div className={styles['table-wrapper']} data-ov="table-frame">
           <table className={styles['after-match-table']}>
             <thead>
               <tr>

@@ -1,0 +1,222 @@
+/* Christmas decoration layer.
+ *
+ * Inert unless <html data-season="christmas"> is set (see useSeasonTheme). Colours come from the
+ * --ov-* variables, which the Christmas palette already overrides; only the candy-cane red/white and
+ * the light colours are fixed here, because a candy cane is red and white whatever the theme.
+ *
+ * Components are CSS Modules (hashed class names), so they are targeted through their
+ * data-ov="..." attribute instead:
+ *
+ *   scoreboard                  classic scoreboard box (size-neutral: padding trimmed to match the border)
+ *   scoreboard-row / -table     vertical-table scoreboard (lights+snow on the row, border on the table)
+ *   card, card-alt,             every other box-shaped panel; the suffix picks the fill that matches the
+ *   card-gradient, card-glass   panel's own background (bg / bg-alt / 135deg gradient / positioned panel)
+ *   table-frame                 the table of the stats panels, wrapped in a candy frame
+ *   dropline                    the substitution / timeout / fault strip
+ *   live-header                 spectator page header
+ *
+ * Removing the season = deleting this file, its two imports and those attributes.
+ *
+ * Phone performance (the overlay is rendered by the same phone that encodes the stream):
+ * only gradients and one tiny flipping strip per decorated surface; no blur, no backdrop-filter,
+ * no animated shadows.
+ */
+
+[data-season="christmas"] {
+  --xmas-red: #d62828;
+  --xmas-snow: #fdfaf3;
+  --xmas-wire: #0a2a1b;
+  --xmas-candy: repeating-linear-gradient(45deg, var(--xmas-red) 0 6px, var(--xmas-snow) 6px 12px);
+
+  /* Light strip: bulbs repeat every 40px. State 1 lights red+blue, state 2 lights gold+green;
+     the unlit pair stays as a dull bulb. The wire is the last (bottom) layer. */
+  --xmas-lights-1:
+    radial-gradient(circle at 6px 5px,  #ff4d4d 0 2.4px, rgb(255 77 77 / 0.35) 2.8px, transparent 5px),
+    radial-gradient(circle at 26px 5px, #4da6ff 0 2.4px, rgb(77 166 255 / 0.35) 2.8px, transparent 5px),
+    radial-gradient(circle at 16px 5px, #6b5a14 0 2.4px, transparent 2.8px),
+    radial-gradient(circle at 36px 5px, #1e5b3a 0 2.4px, transparent 2.8px),
+    linear-gradient(var(--xmas-wire), var(--xmas-wire));
+  --xmas-lights-2:
+    radial-gradient(circle at 6px 5px,  #6b1d1d 0 2.4px, transparent 2.8px),
+    radial-gradient(circle at 26px 5px, #1d3f6b 0 2.4px, transparent 2.8px),
+    radial-gradient(circle at 16px 5px, #ffd60a 0 2.4px, rgb(255 214 10 / 0.35) 2.8px, transparent 5px),
+    radial-gradient(circle at 36px 5px, #5fd38d 0 2.4px, rgb(95 211 141 / 0.35) 2.8px, transparent 5px),
+    linear-gradient(var(--xmas-wire), var(--xmas-wire));
+}
+
+@keyframes xmas-twinkle {
+  0%, 49.99% { background-image: var(--xmas-lights-1); }
+  50%, 100%  { background-image: var(--xmas-lights-2); }
+}
+
+/* ── Card kit: scoreboard box + every card-* panel ──────────────────────────────────────── */
+
+/* The fill each card paints inside its candy border, matching the panel's own background. */
+[data-season="christmas"] [data-ov="card"] {
+  --xmas-fill: linear-gradient(var(--ov-bg), var(--ov-bg));
+}
+
+[data-season="christmas"] :is([data-ov="scoreboard"], [data-ov="card-alt"], [data-ov="card-glass"]) {
+  --xmas-fill: linear-gradient(var(--ov-bg-alt), var(--ov-bg-alt));
+}
+
+[data-season="christmas"] [data-ov="card-gradient"] {
+  --xmas-fill: linear-gradient(135deg, var(--ov-bg-alt) 0%, var(--ov-bg) 100%);
+}
+
+/* Candy-cane border. A card-glass panel (sponsors) is normally translucent; it turns opaque here
+   because a translucent fill would let the stripes show through the content area. */
+[data-season="christmas"] :is([data-ov="scoreboard"], [data-ov^="card"]) {
+  border: 3px solid transparent;
+  background:
+    var(--xmas-fill) padding-box,
+    var(--xmas-candy) border-box;
+}
+
+/* Anchor for the snow and lights. card-glass is already absolutely positioned, so it is left out. */
+[data-season="christmas"] :is([data-ov="scoreboard"], [data-ov="card"], [data-ov="card-alt"], [data-ov="card-gradient"]) {
+  position: relative;
+}
+
+/* The classic scoreboard keeps its exact size: the 3px border replaces 3px of its padding. */
+[data-season="christmas"] [data-ov="scoreboard"] {
+  padding: 1px 5px;
+}
+
+/* Lights: strip centred on the 3px border; the wire sits 2px into the strip, the bulbs hang below it. */
+[data-season="christmas"] :is([data-ov="scoreboard"], [data-ov^="card"])::after {
+  left: 8px;
+  right: 8px;
+  top: -7px;
+}
+
+/* Snow rests on the wire (5px above the padding edge = 2px into the strip). */
+[data-season="christmas"] :is([data-ov="scoreboard"], [data-ov^="card"])::before {
+  margin-bottom: 5px;
+}
+
+/* ── Vertical-table scoreboard (lights and snow sit on the row, the border on the table) ── */
+
+[data-season="christmas"] [data-ov="scoreboard-row"] {
+  position: relative;
+}
+
+/* The row is the table's outer top edge, so the strip centres on the 3px border one more pixel up. */
+[data-season="christmas"] [data-ov="scoreboard-row"]::after {
+  left: 8px;
+  right: 8px;
+  top: -3.5px;
+}
+
+[data-season="christmas"] [data-ov="scoreboard-row"]::before {
+  margin-bottom: 1.5px;
+}
+
+/* With a competition logo the row has two columns; confine the decorations to the table's column
+   (an absolutely positioned child takes its containing block from its grid placement). */
+[data-season="christmas"] [data-ov="scoreboard-row"]:has(> :not([data-ov="scoreboard-table"]))::before,
+[data-season="christmas"] [data-ov="scoreboard-row"]:has(> :not([data-ov="scoreboard-table"]))::after {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+[data-season="christmas"] [data-ov="scoreboard-table"] {
+  border: 3px solid transparent;
+  background:
+    linear-gradient(var(--ov-bg-alt), var(--ov-bg-alt)) padding-box,
+    var(--xmas-candy) border-box;
+}
+
+/* ── Light strips (shared by every decorated top edge) ───────────────────────────────────── */
+
+[data-season="christmas"] :is([data-ov="scoreboard"], [data-ov^="card"], [data-ov="scoreboard-row"], [data-ov="live-header"])::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  height: 10px;
+  background-image: var(--xmas-lights-1);
+  background-size: 40px 10px, 40px 10px, 40px 10px, 40px 10px, 100% 1px;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 2px;
+  background-repeat: repeat-x, repeat-x, repeat-x, repeat-x, no-repeat;
+  animation: xmas-twinkle 1.6s steps(1) infinite;
+}
+
+/* ── Snow resting on top of the cards and scoreboards (static) ───────────────────────────── */
+
+[data-season="christmas"] :is([data-ov="scoreboard"], [data-ov^="card"], [data-ov="scoreboard-row"])::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  left: 4px;
+  right: 4px;
+  bottom: 100%;
+  height: 9px;
+  background:
+    radial-gradient(circle at 50% 100%, var(--xmas-snow) 0 6px, transparent 6.5px) 0 100% / 26px 9px repeat-x,
+    radial-gradient(circle at 50% 100%, var(--xmas-snow) 0 4px, transparent 4.5px) 9px 100% / 17px 7px repeat-x,
+    linear-gradient(var(--xmas-snow), var(--xmas-snow)) 0 100% / 100% 2px no-repeat;
+}
+
+/* ── Stats-panel tables: a 3px candy frame around the table ──────────────────────────────── */
+
+[data-season="christmas"] [data-ov="table-frame"] {
+  padding: 3px;
+  background: var(--xmas-candy);
+  border-radius: var(--ov-radius);
+  overflow: hidden;
+}
+
+/* ── Dropline: candy border and a sprig of holly ─────────────────────────────────────────── */
+
+/* The 2px candy border replaces 2px of padding, so the panel keeps its size. */
+[data-season="christmas"] [data-ov="dropline"] {
+  border: 2px solid transparent;
+  padding: 6px 10px;
+  background:
+    linear-gradient(var(--ov-bg), var(--ov-bg)) padding-box,
+    var(--xmas-candy) border-box;
+}
+
+[data-season="christmas"] [data-ov="dropline"]::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  top: -11px;
+  left: -12px;
+  width: 36px;
+  height: 22px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 24'%3E%3Cpath d='M3 15 Q11 1 20 12 Q10 21 3 15Z' fill='%232e8b57'/%3E%3Cpath d='M20 12 Q30 0 38 13 Q28 21 20 12Z' fill='%233aa86a'/%3E%3Ccircle cx='20' cy='13' r='3.4' fill='%23d62828'/%3E%3Ccircle cx='15.5' cy='15.5' r='2.7' fill='%23e63946'/%3E%3Ccircle cx='24.5' cy='16' r='2.7' fill='%23b01020'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ── Spectator header: candy stripe under it, lights hanging below ───────────────────────── */
+
+[data-season="christmas"] [data-ov="live-header"] {
+  position: relative;
+}
+
+/* Replaces the header's 2px primary border line with a 6px candy stripe. */
+[data-season="christmas"] [data-ov="live-header"]::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 6px;
+  background: var(--xmas-candy);
+}
+
+[data-season="christmas"] [data-ov="live-header"]::after {
+  left: 0;
+  right: 0;
+  top: 100%;
+  margin-top: 4px;
+}
+
+/* ── Respect reduced-motion preferences ──────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  [data-season="christmas"] [data-ov]::after {
+    animation: none;
+  }
+}

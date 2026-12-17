@@ -29,7 +29,7 @@ const SocialMediaLowerThird = ({ socialMediaConfig }: SocialMediaLowerThirdProps
 
   return (
     <div className={`${styles['social-wrapper']} ${positionClass} ${styles[animationClass]}`}>
-      <div className={styles['social-container']}>
+      <div className={styles['social-container']} data-ov="card-gradient">
         <div className={styles['icon-section']}>
           {icon && <img src={icon} alt={network} className={styles['network-icon']} />}
         </div>

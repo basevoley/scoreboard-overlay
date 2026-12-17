@@ -30,7 +30,7 @@ const Lineup = ({ matchDetails, config }: LineupProps) => {
           title={matchDetails.matchHeader}
           subtitle={matchDetails.extendedInfo}
         />
-        <div className={styles['table-wrapper']}>
+        <div className={styles['table-wrapper']} data-ov="table-frame">
           <table className={styles['comparison-table']}>
             <thead>
               <tr>
