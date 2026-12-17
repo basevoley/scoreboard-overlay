@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import styles from './SocialMediaLowerThird.module.css';
 import useComponentVisibility from '../../hooks/useComponentVisibility';
 import type { SocialMediaConfig } from '../../types/config';
+import ChristmasHolly from '../../seasonal/christmas/ChristmasHolly';
 
 interface SocialMediaLowerThirdProps {
   socialMediaConfig: SocialMediaConfig;
@@ -30,6 +31,7 @@ const SocialMediaLowerThird = ({ socialMediaConfig }: SocialMediaLowerThirdProps
   return (
     <div className={`${styles['social-wrapper']} ${positionClass} ${styles[animationClass]}`}>
       <div className={styles['social-container']} data-ov="card-gradient">
+        <ChristmasHolly />
         <div className={styles['icon-section']}>
           {icon && <img src={icon} alt={network} className={styles['network-icon']} />}
         </div>

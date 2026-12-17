@@ -5,6 +5,7 @@ import DroplinePanel from '../shared/DroplinePanel';
 import ContentFlipper from '../shared/ContentFlipper';
 import UniformIcon from '../shared/UniformIcon';
 import { OutlinedLogo } from '../shared/OutlinedLogo';
+import ChristmasHolly from '../../seasonal/christmas/ChristmasHolly';
 import type { MatchDetails } from '../../types/matchDetails';
 import type { MatchData } from '../../types/matchData';
 import type { ScoreboardConfig } from '../../types/config';
@@ -82,6 +83,7 @@ const VerticalTableScoreboard = ({ matchDetails, matchData, scoreboardConfig, en
             {renderTeamRow('teamB')}
           </tbody>
         </table>
+        <ChristmasHolly />
       </div>
       {panelData && (
         <DroplinePanel
