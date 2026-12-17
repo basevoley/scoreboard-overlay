@@ -51,8 +51,20 @@ function hexToRgb(hex: string): string {
 
 // ── Theme application ─────────────────────────────────────────────────────────
 
+/** Every CSS variable applyTheme may write, including the derived ones. */
+const MANAGED_VARIABLES = [
+  '--ov-bg', '--ov-bg-alt', '--ov-bg-alt-rgb', '--ov-row-even', '--ov-row-odd',
+  '--ov-text', '--ov-text-rgb', '--ov-text-muted',
+  '--ov-primary', '--ov-primary-rgb', '--ov-accent', '--ov-serving',
+  '--ov-font', '--ov-radius', '--ov-anim',
+] as const;
+
 /** Apply a (partial) ThemeTokens object to the document root CSS variables.
- *  Only defined fields are written; undefined fields retain their theme.css defaults.
+ *  The theme is the full desired state: every managed variable is cleared first, then the
+ *  defined fields are written. Undefined fields therefore fall back to their theme.css defaults,
+ *  even when an earlier theme had set them (e.g. the operator reset a colour, or a seasonal
+ *  palette was switched off). Clearing and writing happen in one synchronous pass, so nothing
+ *  is painted in between.
  *
  *  When `background` is set, the three derived variables are also recomputed:
  *  --ov-bg-alt   (−5 % L)   darker variant used by scoreboard & subscribe
@@ -62,6 +74,8 @@ function hexToRgb(hex: string): string {
 export function applyTheme(theme: ThemeTokens): void {
   const root = document.documentElement;
   const { colors, font, radius, animation } = theme;
+
+  MANAGED_VARIABLES.forEach(name => root.style.removeProperty(name));
 
   if (colors?.background) {
     const bg = colors.background;

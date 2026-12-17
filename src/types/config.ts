@@ -84,10 +84,19 @@ export interface ThemeTokens {
   animation?: string; // base transition duration  default: 0.5s
 }
 
+// Seasonal look switch. 'auto' follows the calendar, 'on'/'off' force it either way.
+export type SeasonMode = 'auto' | 'on' | 'off';
+
+export interface SeasonSetup {
+  mode: SeasonMode;
+}
+
 // OverlaySetup — static broadcaster identity sent once at handshake and on explicit save.
 export interface OverlaySetup {
   socialMedia: { channels: SocialChannel[] };
   sponsors: { imageUrls: string[]; displayTime: number };
   subscribe: { logoUrl: string; callToActionText: string; buttonColor: string };
   theme: ThemeTokens;
+  /** Optional: trackers that predate the seasonal look do not send it, which means 'auto'. */
+  season?: SeasonSetup;
 }
