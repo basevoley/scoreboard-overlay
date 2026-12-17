@@ -9,6 +9,7 @@
 }
 
 .panel {
+  font-family: var(--ov-font);
   text-align: center;
   padding: 20px;
   background-color: rgb(var(--ov-bg-alt-rgb) / 0.5);
