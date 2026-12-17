@@ -13,6 +13,7 @@ const ContentFlipper = ({ front, back, duration = 6, width = '300px', height = '
   return (
     <div
       className={styles.container}
+      data-ov="logo-slot"
       style={{
         '--flip-duration': `${duration}s`,
         width,

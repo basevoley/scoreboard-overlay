@@ -32,7 +32,7 @@ const MatchupPresentation = ({ matchDetails, enabled }: MatchupPresentationProps
           </div>
         </div>
         <div className={styles['teams-container']}>
-          <div className={styles['team']}>
+          <div className={styles['team']} data-ov="logo-slot-lg">
             <div className={styles['logo-container']}>
               <TeamLogo src={matchDetails.teamLogos.teamA} alt={matchDetails.teams.teamA} className={styles['team-logo']} />
             </div>
@@ -41,7 +41,7 @@ const MatchupPresentation = ({ matchDetails, enabled }: MatchupPresentationProps
           <div className={styles['vs-container']}>
             <span className={styles['vs']}>vs</span>
           </div>
-          <div className={styles['team']}>
+          <div className={styles['team']} data-ov="logo-slot-lg">
             <div className={styles['logo-container']}>
               <TeamLogo src={matchDetails.teamLogos.teamB} alt={matchDetails.teams.teamB} className={styles['team-logo']} />
             </div>

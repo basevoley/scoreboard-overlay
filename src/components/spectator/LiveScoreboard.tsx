@@ -99,7 +99,7 @@ const LiveScoreboard = ({ matchDetails, matchData, status }: Props) => {
 
         {/* Team A */}
         <div className={styles.team}>
-          <div className={styles.logoWrapper}>
+          <div className={styles.logoWrapper} data-ov="logo-slot-md">
             <TeamLogo src={teamLogos?.teamA} alt={teams.teamA} className={styles.teamLogo} />
             <span className={styles.jerseyBadge}>
               <UniformIcon shirtColor={teamColors?.teamA ?? '#888'} size="16" />
@@ -143,7 +143,7 @@ const LiveScoreboard = ({ matchDetails, matchData, status }: Props) => {
 
         {/* Team B */}
         <div className={styles.team}>
-          <div className={styles.logoWrapper}>
+          <div className={styles.logoWrapper} data-ov="logo-slot-md">
             <TeamLogo src={teamLogos?.teamB} alt={teams.teamB} className={styles.teamLogo} />
             <span className={styles.jerseyBadge}>
               <UniformIcon shirtColor={teamColors?.teamB ?? '#888'} size="16" />
