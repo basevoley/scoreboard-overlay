@@ -214,6 +214,14 @@
   height: 40px;
 }
 
+/* The sponsors panel (the only card-glass) is large: a bigger sprig (182x180, about double the default). */
+[data-season="christmas"] [data-ov="card-glass"] > [data-ov="holly"] {
+  top: -30px;
+  left: -36px;
+  width: 182px;
+  height: 180px;
+}
+
 /* ── Spectator header: candy stripe under it, lights hanging below ───────────────────────── */
 
 [data-season="christmas"] [data-ov="live-header"] {

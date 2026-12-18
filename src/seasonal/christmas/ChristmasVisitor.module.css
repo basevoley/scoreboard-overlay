@@ -1,27 +1,42 @@
-.reindeer {
+.visitor {
   position: absolute;
   left: 0;
   top: 62%;
   width: 170px;
   z-index: 90;
   pointer-events: none;
-  /* Starts fully off the left edge; only transform is animated. */
+  /* Starts fully off the edge; only transform is animated. */
   transform: translateX(-105%);
   transition: transform 0.6s cubic-bezier(0.2, 1, 0.3, 1);
 }
 
-.entered {
+.left.entered {
   transform: translateX(-12%);
 }
 
-.reindeer svg {
+/* From the right edge: mirrored so the face still points inwards. */
+.right {
+  left: auto;
+  right: 0;
+  transform: translateX(105%);
+}
+
+.right.entered {
+  transform: translateX(12%);
+}
+
+.right svg {
+  transform: scaleX(-1);
+}
+
+.visitor svg {
   display: block;
   width: 100%;
   height: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reindeer {
+  .visitor {
     transition: none;
   }
 }
