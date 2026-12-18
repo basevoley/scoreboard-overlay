@@ -14,6 +14,8 @@
  *   table-frame                 the table of the stats panels, wrapped in a candy frame
  *   dropline                    the substitution / timeout / fault strip
  *   live-header                 spectator page header
+ *   holly                       corner sprig (<ChristmasHolly />, art in assets/holly.svg)
+ *   logo-slot-md/-lg/-110/-layer  anchors for the Santa hats on team logos (see the hat section)
  *
  * Removing the season = deleting this file, its two imports and those attributes.
  *

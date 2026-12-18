@@ -1,6 +1,9 @@
 import React, { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { parseHex, contrastRatio, deriveDarkTextColor } from './colorUtils';
+import { useIsChristmas } from '../../seasonal/christmas/useIsChristmas';
+import CrowdHat from '../../seasonal/christmas/CrowdHat';
+import { crowdHatFor, type CrowdHatKind } from '../../seasonal/christmas/crowdHats';
 
 // Contrast against white above which white text is kept: a deliberately small margin, as white is preferred on real scarves.
 const MIN_WHITE_CONTRAST = 1.3;
@@ -63,6 +66,8 @@ export default function DynamicCrowdSvg({
   supporterCount = 6,
 }: DynamicCrowdProps) {
 
+  const christmas = useIsChristmas();
+
   // Procedurally generate crowd parameters layout calculations safely on the fly across all rows
   const scarf = layoutScarfText(scarfText);
 
@@ -70,7 +75,7 @@ export default function DynamicCrowdSvg({
     // ---- LAYER 2: INTERACTIVE SUPPORTERS (Primary Row) ----
     const list: {
       id: string; cx: number; cy: number; r: number; jumpHeight: number;
-      duration: number; delay: number; gearType: number;
+      duration: number; delay: number; gearType: number; hat: CrowdHatKind | null;
     }[] = [];
     const widthSegment = 1200 / (supporterCount + 1);
     const gearCounts: Record<number, number> = { 0: 0, 1: 0, 2: 0, 3: 0 };
@@ -119,6 +124,7 @@ export default function DynamicCrowdSvg({
         duration: timingDuration,
         delay: delayOffset,
         gearType: selectedGear,
+        hat: crowdHatFor(i),
       });
     }
 
@@ -224,6 +230,8 @@ export default function DynamicCrowdSvg({
                 person.cx + person.r * 2.5
               },450 L${person.cx - person.r * 2.5},450 Z`}
             />
+
+            {christmas && person.hat && <CrowdHat kind={person.hat} cx={person.cx} cy={person.cy} r={person.r} />}
 
             {/* Dynamic Interactive Gear Rendering */}
             {person.gearType === 0 &&

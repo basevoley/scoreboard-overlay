@@ -40,7 +40,7 @@ export interface MatchData {
   winner: 'teamA' | 'teamB' | null;
 }
 
-export type TextEffectId = 'superman' | 'explosion' | 'pop' | 'shooting' | 'glitch' | 'jumbotron' | 'slam' | 'laser' | 'sonic' | 'wave';
+export type TextEffectId = 'superman' | 'explosion' | 'pop' | 'shooting' | 'glitch' | 'jumbotron' | 'slam' | 'laser' | 'sonic' | 'wave' | 'sleigh' | 'ornament' | 'snowball' | 'gift';
 
 // One celebration sent by the control app (`triggerEffect`): text and crowd are parts of the same event
 export interface EffectPayload {
