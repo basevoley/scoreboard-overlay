@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import styles from './SponsorsPanel.module.css';
 import useComponentVisibility from '../../hooks/useComponentVisibility';
 import type { SponsorsConfig } from '../../types/config';
+import ChristmasHolly from '../../seasonal/christmas/ChristmasHolly';
 
 interface SponsorsPanelProps {
   sponsorsConfig: SponsorsConfig;
@@ -28,7 +29,8 @@ const SponsorsContent = ({ sponsorsConfig, animationClass }: SponsorsContentProp
   }, [enabled, imageUrls.length, displayTime]);
 
   return (
-    <div className={`${styles.panel} ${styles[animationClass]}`}>
+    <div className={`${styles.panel} ${styles[animationClass]}`} data-ov="card-glass">
+      <ChristmasHolly />
       <h2 className={styles.title}>Nuestros patrocinadores:</h2>
       <div className={styles.imageContainer}>
         {imageUrls.map((url, index) => (

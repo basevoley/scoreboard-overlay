@@ -4,7 +4,7 @@ import { initialMatchDetails, initialMatchData, initialRuntimeConfig, initialOve
 import type { MatchDetails } from '../types/matchDetails';
 import type { MatchData, MatchEvent, EffectPayload } from '../types/matchData';
 import type { OverlayConfig, RuntimeConfig, OverlaySetup } from '../types/config';
-import { applyTheme } from '../theme/tokens';
+import { useSeasonTheme } from '../seasonal/christmas/useSeasonTheme';
 
 function preloadOverlayImages(setup: OverlaySetup): void {
   setup.sponsors.imageUrls.forEach(url => { new Image().src = url; });
@@ -32,6 +32,9 @@ export function useSocket() {
   const [connectionStatus, setConnectionStatus] = useState('disconnected');
   const statusRef = useRef('disconnected');
 
+  // Applies the operator's theme, layered with the Christmas palette while the season is active.
+  useSeasonTheme(overlaySetup);
+
   useEffect(() => {
     statusRef.current = connectionStatus;
   }, [connectionStatus]);
@@ -47,7 +50,6 @@ export function useSocket() {
       setMatchData(initialMatchData);
       setRuntimeConfig(initialRuntimeConfig);
       setOverlaySetup(initialOverlaySetup);
-      if (initialOverlaySetup.theme) applyTheme(initialOverlaySetup.theme);
       preloadOverlayImages(initialOverlaySetup);
       return;
     }
@@ -73,7 +75,6 @@ export function useSocket() {
       setMatchData(data.matchData);
       setRuntimeConfig(data.runtimeConfig);
       setOverlaySetup(data.overlaySetup);
-      if (data.overlaySetup.theme) applyTheme(data.overlaySetup.theme);
       preloadOverlayImages(data.overlaySetup);
     });
 
@@ -95,7 +96,6 @@ export function useSocket() {
     socket.on('overlaySetup', (data: OverlaySetup) => {
       console.log('overlaySetup received:', JSON.stringify(data));
       setOverlaySetup(data);
-      if (data.theme) applyTheme(data.theme);
       preloadOverlayImages(data);
     });
 
@@ -125,5 +125,5 @@ export function useSocket() {
     ? mergeConfig(runtimeConfig, overlaySetup)
     : null;
 
-  return { matchDetails, matchData, config, matchEvent, setMatchEvent, effect, setEffect, setConfig: setRuntimeConfig, connectionStatus };
+  return { matchDetails, matchData, config, overlaySetup, setOverlaySetup, matchEvent, setMatchEvent, effect, setEffect, setConfig: setRuntimeConfig, connectionStatus };
 }

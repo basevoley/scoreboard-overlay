@@ -11,6 +11,7 @@ import type { ScoreboardConfig } from '../../types/config';
 import type { DroplinePanelData } from '../../hooks/useDropline';
 import { FLIPPER_SIZE, MAX_TIMEOUTS } from '../../constants';
 import TeamLogo from '../shared/TeamLogo';
+import ChristmasHolly from '../../seasonal/christmas/ChristmasHolly';
 
 interface ScoreboardProps {
   matchDetails: MatchDetails;
@@ -44,7 +45,8 @@ const Scoreboard = ({ matchDetails, matchData, scoreboardConfig, enabled, panelD
         {matchDetails.competitionLogo && (
           <OutlinedLogo key={matchDetails.competitionLogo} src={matchDetails.competitionLogo} alt="Competition Logo" className={styles['competition-logo']} />
         )}
-        <div className={styles['scoreboard-container']}>
+        <div className={styles['scoreboard-container']} data-ov="scoreboard">
+        <ChristmasHolly />
         {/* Team A */}
         <div className={styles['team-info']}>
           <ContentFlipper

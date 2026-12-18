@@ -5,6 +5,7 @@ import DroplinePanel from '../shared/DroplinePanel';
 import ContentFlipper from '../shared/ContentFlipper';
 import UniformIcon from '../shared/UniformIcon';
 import { OutlinedLogo } from '../shared/OutlinedLogo';
+import ChristmasHolly from '../../seasonal/christmas/ChristmasHolly';
 import type { MatchDetails } from '../../types/matchDetails';
 import type { MatchData } from '../../types/matchData';
 import type { ScoreboardConfig } from '../../types/config';
@@ -72,16 +73,17 @@ const VerticalTableScoreboard = ({ matchDetails, matchData, scoreboardConfig, en
 
   return (
     <div className={`${styles['scoreboard-wrapper']} ${positionClass} ${styles['table-container']} ${styles[animationClass]}`}>
-      <div className={styles['scoreboard-row']}>
+      <div className={styles['scoreboard-row']} data-ov="scoreboard-row">
         {matchDetails.competitionLogo && (
           <OutlinedLogo key={matchDetails.competitionLogo} src={matchDetails.competitionLogo} alt="Competition Logo" className={styles['competition-logo']} />
         )}
-        <table className={styles['scoreboard-table']}>
+        <table className={styles['scoreboard-table']} data-ov="scoreboard-table">
           <tbody>
             {renderTeamRow('teamA')}
             {renderTeamRow('teamB')}
           </tbody>
         </table>
+        <ChristmasHolly />
       </div>
       {panelData && (
         <DroplinePanel

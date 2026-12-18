@@ -1,19 +1,22 @@
 import React from 'react';
 import type { MatchDetails } from '../types/matchDetails';
 import type { MatchEvent, EffectPayload } from '../types/matchData';
-import type { OverlayConfig, RuntimeConfig } from '../types/config';
+import type { OverlayConfig, RuntimeConfig, SeasonMode } from '../types/config';
 
 const POSITIONS = ['top', 'top-left', 'top-right', 'bottom', 'bottom-right', 'bottom-left', 'center'];
+const SEASON_MODES: SeasonMode[] = ['auto', 'on', 'off'];
 
 interface DevControlsProps {
   matchDetails: MatchDetails;
   config: OverlayConfig;
+  seasonMode: SeasonMode;
+  setSeasonMode: (mode: SeasonMode) => void;
   setMatchEvent: React.Dispatch<React.SetStateAction<MatchEvent | null>>;
   setEffect: React.Dispatch<React.SetStateAction<EffectPayload | null>>;
   setConfig: React.Dispatch<React.SetStateAction<RuntimeConfig | null>>;
 }
 
-const DevControls = ({ matchDetails, config, setMatchEvent, setEffect, setConfig }: DevControlsProps) => {
+const DevControls = ({ matchDetails, config, seasonMode, setSeasonMode, setMatchEvent, setEffect, setConfig }: DevControlsProps) => {
   const triggerMatchEvent = (eventType: string, eventDetails: { text: string; team: string }) => {
     setMatchEvent({ timestamp: Date.now(), type: eventType, details: eventDetails });
   };
@@ -125,6 +128,12 @@ const DevControls = ({ matchDetails, config, setMatchEvent, setEffect, setConfig
       <button onClick={() => setSection('lineup', 'showStats', !config.lineup.showStats)}>
         Toggle Lineup stats ({config.lineup.showStats.toString()})
       </button>
+      <span style={{ marginLeft: '15px' }}>Christmas:</span>
+      {SEASON_MODES.map((mode) => (
+        <button key={mode} onClick={() => setSeasonMode(mode)} aria-pressed={seasonMode === mode}>
+          {mode}{seasonMode === mode ? ' ✓' : ''}
+        </button>
+      ))}
     </div>
   );
 };

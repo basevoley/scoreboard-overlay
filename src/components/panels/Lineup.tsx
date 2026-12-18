@@ -30,13 +30,15 @@ const Lineup = ({ matchDetails, config }: LineupProps) => {
           title={matchDetails.matchHeader}
           subtitle={matchDetails.extendedInfo}
         />
-        <div className={styles['table-wrapper']}>
+        <div className={styles['table-wrapper']} data-ov="table-frame">
           <table className={styles['comparison-table']}>
             <thead>
               <tr>
                 <th className={styles['header-cell']}>
                   <div>
-                    <TeamLogo src={matchDetails.teamLogos.teamA} alt={matchDetails.teams.teamA} className={styles['team-logo']} />
+                    <div data-ov="logo-slot-110">
+                      <TeamLogo src={matchDetails.teamLogos.teamA} alt={matchDetails.teams.teamA} className={styles['team-logo']} />
+                    </div>
                     <div className={styles['team-name']}>{matchDetails.teams.teamA}</div>
                   </div>
                 </th>
@@ -45,7 +47,9 @@ const Lineup = ({ matchDetails, config }: LineupProps) => {
                 </th>
                 <th className={styles['header-cell']}>
                   <div>
-                    <TeamLogo src={matchDetails.teamLogos.teamB} alt={matchDetails.teams.teamB} className={styles['team-logo']} />
+                    <div data-ov="logo-slot-110">
+                      <TeamLogo src={matchDetails.teamLogos.teamB} alt={matchDetails.teams.teamB} className={styles['team-logo']} />
+                    </div>
                     <div className={styles['team-name']}>{matchDetails.teams.teamB}</div>
                   </div>
                 </th>

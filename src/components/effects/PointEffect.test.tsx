@@ -29,6 +29,10 @@ vi.mock('./LaserAceText', async () => {
 });
 vi.mock('./SonicSlashText', () => ({ default: ({ text }: { text: string }) => <div data-testid="text-sonic">{text}</div> }));
 vi.mock('./WavingText', () => ({ default: ({ text }: { text: string }) => <div data-testid="text-wave">{text}</div> }));
+vi.mock('./SleighText', () => ({ default: ({ text }: { text: string }) => <div data-testid="text-sleigh">{text}</div> }));
+vi.mock('./OrnamentText', () => ({ default: ({ text }: { text: string }) => <div data-testid="text-ornament">{text}</div> }));
+vi.mock('./SnowballText', () => ({ default: ({ text }: { text: string }) => <div data-testid="text-snowball">{text}</div> }));
+vi.mock('./GiftText', () => ({ default: ({ text }: { text: string }) => <div data-testid="text-gift">{text}</div> }));
 
 const matchDetails = {
   teams: { teamA: 'Alfa', teamB: 'Beta' },

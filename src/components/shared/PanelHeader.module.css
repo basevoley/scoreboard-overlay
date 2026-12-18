@@ -9,6 +9,7 @@
   justify-content: center;
   gap: 20px;
   background-color: var(--ov-bg);
+  font-family: var(--ov-font); /* the header sits outside the panel's table, which is what carries the font */
 }
 
 .competition-logo {

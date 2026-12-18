@@ -4,6 +4,7 @@ import useComponentVisibility from '../../hooks/useComponentVisibility';
 import { OutlinedLogo } from '../shared/OutlinedLogo';
 import type { MatchDetails } from '../../types/matchDetails';
 import TeamLogo from '../shared/TeamLogo';
+import ChristmasHolly from '../../seasonal/christmas/ChristmasHolly';
 
 interface LowerThirdMatchupProps {
   matchDetails: MatchDetails;
@@ -32,7 +33,8 @@ const LowerThirdMatchup = ({ matchDetails, enabled }: LowerThirdMatchupProps) =>
         {competitionLogo && (
           <OutlinedLogo key={competitionLogo} src={competitionLogo} alt="Competition Logo" className={styles['competition-logo']} />
         )}
-        <div className={styles['lower-third-container']}>
+        <div className={styles['lower-third-container']} data-ov="card-alt">
+          <ChristmasHolly />
           <div className={styles['team-logo-left']}>
             <TeamLogo src={matchDetails.teamLogos.teamA} alt={matchDetails.teams.teamA} className={styles['team-logo']} />
           </div>
