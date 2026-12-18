@@ -10,7 +10,7 @@ import SponsorsPanel from './components/panels/SponsorsPanel';
 import SubscribeAnimation from './components/panels/SubscribeAnimation';
 import Lineup from './components/panels/Lineup';
 import PointEffect from './components/effects/PointEffect';
-import ChristmasReindeer from './seasonal/christmas/ChristmasReindeer';
+import ChristmasVisitor from './seasonal/christmas/ChristmasVisitor';
 import DevControls from './components/DevControls';
 import ErrorBoundary from './components/shared/ErrorBoundary';
 import { useSocket } from './hooks/useSocket';
@@ -80,8 +80,8 @@ function App() {
             <ErrorBoundary name="PointEffect">
               <PointEffect effect={effect} matchDetails={matchDetails} />
             </ErrorBoundary>
-            <ErrorBoundary name="ChristmasReindeer">
-              <ChristmasReindeer matchEvent={matchEvent} />
+            <ErrorBoundary name="ChristmasVisitor">
+              <ChristmasVisitor matchEvent={matchEvent} />
             </ErrorBoundary>
             <ErrorBoundary name="Lineup">
               <Lineup matchDetails={matchDetails} config={config.lineup} />
